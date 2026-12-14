@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bepresent_accessibility_desc">BeHere uses this service only to notice when an app you chose to block during a focus session comes to the foreground, so it can show your blocking screen. It does not read screen content, text, notifications, or keystrokes.</string>
+</resources>

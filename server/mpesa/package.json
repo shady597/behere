@@ -1,0 +1,13 @@
+{
+  "name": "behere-payments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BeHere M-Pesa STK Push payments server (Daraja). Node stdlib only, no dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

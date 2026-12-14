@@ -1,0 +1,7 @@
+{
+  "name": "bepresent-blocker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BeHere screen-time blocker: Android AccessibilityService/UsageStats and iOS FamilyControls/ManagedSettings.",
+  "main": "src/index.ts"
+}

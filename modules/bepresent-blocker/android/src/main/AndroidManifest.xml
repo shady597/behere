@@ -1,0 +1,33 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Usage access is granted by the user in system Settings; this declaration
+         is what makes the Usage Access toggle appear for BeHere. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <application>
+        <!-- Detects when a blocked app comes to the foreground during a session
+             and launches BlockActivity. Reads no window content (see res/xml). -->
+        <service
+            android:name=".FocusAccessibilityService"
+            android:exported="true"
+            android:label="BeHere focus protection"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/bepresent_accessibility_service" />
+        </service>
+
+        <activity
+            android:name=".BlockActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="BeHere session"
+            android:launchMode="singleTop"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+    </application>
+</manifest>
