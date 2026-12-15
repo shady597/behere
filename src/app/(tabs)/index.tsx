@@ -5,8 +5,7 @@ import { useApp } from '../../lib/appState';
 import { useAuth } from '../../lib/auth';
 import { dayKey, formatDuration, formatMinutes } from '../../lib/storage';
 import { useNowMs } from '../../lib/useNow';
-import { Card, Muted, Notice, PrimaryButton, Screen, SectionTitle, Stat, Title } from '../../components/ui';
-
+import { GlassCard, Muted, Notice, PrimaryButton, Screen, SectionTitle, Stat, Title } from '../../components/ui';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -28,7 +27,7 @@ export default function HomeScreen() {
       <Muted>Less scrolling, more life. Start a Present Session when you want to put the phone down.</Muted>
 
       {activeSession ? (
-        <Card>
+        <GlassCard strong>
           <SectionTitle>
             {activeSession.mode === 'beast' ? '🔒 Beast Mode session running' : 'Present Session running'}
           </SectionTitle>
@@ -37,19 +36,19 @@ export default function HomeScreen() {
             {activeSession.mode === 'beast' ? ' · cannot be ended early' : ''}
           </Muted>
           <PrimaryButton label="Open session" onPress={() => router.push('/sessions')} variant={activeSession.mode === 'beast' ? 'beast' : 'primary'} />
-        </Card>
+        </GlassCard>
       ) : (
         <PrimaryButton label="Start a Present Session" onPress={() => router.push('/sessions')} />
       )}
 
-      <Card>
+      <GlassCard>
         <View style={{ flexDirection: 'row' }}>
           <Stat value={formatMinutes(todayMinutes)} label="Screen time today" />
           <Stat value={String(totalXp)} label="XP earned" />
           <Stat value={String(completedCount)} label="Sessions done" />
           <Stat value={formatMinutes(focusMinutes)} label="Time present" />
         </View>
-      </Card>
+      </GlassCard>
 
       {blockerStatus && !blockerStatus.available ? (
         <Notice>{blockerStatus.detail}</Notice>
@@ -62,12 +61,12 @@ export default function HomeScreen() {
         <Notice tone="info">✅ Real app-blocking is authorized on this device.</Notice>
       ) : null}
 
-      <Card>
+      <GlassCard>
         <SectionTitle>Beast Mode, explained</SectionTitle>
         <Muted>
           Focus sessions can be ended early (no XP). Beast Mode locks your selected distracting apps until the
           timer ends — the lock is enforced by the operating system (Android Accessibility Service / iOS Screen
-          Time shield), not just this screen, so closing BeHere doesn’t break it.
+          Time shield), not just this screen, so closing BeHere does not break it.
         </Muted>
         <PrimaryButton
           variant="ghost"
@@ -75,10 +74,10 @@ export default function HomeScreen() {
           disabled={!blockerStatus?.available}
           onPress={() => void refreshBlockerStatus()}
         />
-      </Card>
+      </GlassCard>
 
       <Muted>
-        Today’s screen time{usage?.source === 'demo' ? ' (demo data — build a development build on a real device for actual usage stats)' : ''}:{' '}
+        Today&apos;s screen time{usage?.source === 'demo' ? ' (demo data — build a development build on a real device for actual usage stats)' : ''}:{' '}
         {formatMinutes(todayMinutes)}. See Reports for the breakdown.
       </Muted>
     </Screen>

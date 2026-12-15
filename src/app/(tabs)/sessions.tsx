@@ -5,11 +5,9 @@ import { formatDuration, formatMinutes } from '../../lib/storage';
 import { useNowMs } from '../../lib/useNow';
 import { presentAppPicker } from '../../lib/screenTime';
 import { DISTRACTOR_APPS, type SessionMode } from '../../lib/types';
-import { Card, Chip, Muted, Notice, PrimaryButton, Screen, SectionTitle, Title } from '../../components/ui';
-import { theme } from '../../lib/theme';
+import { GlassCard, Chip, Muted, Notice, PrimaryButton, Screen, SectionTitle, Title } from '../../components/ui';
 
 const DURATIONS = [15, 25, 45, 60, 90];
-
 
 export default function SessionsScreen() {
   const { activeSession, sessions, startSession, endActiveSession, blockerStatus } = useApp();
@@ -27,8 +25,6 @@ export default function SessionsScreen() {
     return Math.min(1, Math.max(0, 1 - remainingMs / total));
   }, [activeSession, remainingMs]);
 
-  // Timer reached zero while the screen is open -> complete it (native shield is
-  // also scheduled to drop at endsAt; this syncs XP/history).
   useEffect(() => {
     if (activeSession && remainingMs <= 0) {
       void endActiveSession(true).then(setMessage);
@@ -86,28 +82,15 @@ export default function SessionsScreen() {
       {message ? <Notice tone="info">{message}</Notice> : null}
 
       {activeSession ? (
-        <Card>
+        <GlassCard strong>
           <SectionTitle>
             {activeSession.mode === 'beast' ? '🔒 Beast Mode active' : 'Focus session active'}
           </SectionTitle>
           <View style={{ alignItems: 'center', paddingVertical: 8 }}>
             <Muted>{formatDuration(remainingMs)} remaining of {activeSession.durationMinutes}m</Muted>
           </View>
-          <View
-            style={{
-              height: 10,
-              borderRadius: 999,
-              backgroundColor: theme.colors.border,
-              overflow: 'hidden',
-            }}
-          >
-            <View
-              style={{
-                width: `${Math.round(progress * 100)}%`,
-                height: '100%',
-                backgroundColor: activeSession.mode === 'beast' ? theme.colors.beast : theme.colors.primary,
-              }}
-            />
+          <View style={{ height: 10, borderRadius: 999, backgroundColor: 'rgba(207,232,249,0.4)', overflow: 'hidden' }}>
+            <View style={{ width: `${Math.round(progress * 100)}%`, height: '100%', backgroundColor: activeSession.mode === 'beast' ? '#B3261E' : '#0EA5E9' }} />
           </View>
           <Muted>Blocked: {activeSession.blockedApps.map((a) => a.label).join(', ')}</Muted>
           {activeSession.mode === 'beast' ? (
@@ -118,9 +101,9 @@ export default function SessionsScreen() {
           ) : (
             <PrimaryButton label="End session early (no XP)" variant="ghost" onPress={() => void endEarly()} disabled={busy} />
           )}
-        </Card>
+        </GlassCard>
       ) : (
-        <Card>
+        <GlassCard>
           <SectionTitle>Mode</SectionTitle>
           <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
             <Chip label="Focus (can end early)" selected={mode === 'focus'} onPress={() => setMode('focus')} />
@@ -143,12 +126,8 @@ export default function SessionsScreen() {
           {DISTRACTOR_APPS.map((app) => {
             const on = selected.includes(app.appId);
             return (
-              <View key={app.appId} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                <View>
-                  <Muted>
-                    {app.label} · {app.category}
-                  </Muted>
-                </View>
+              <View key={app.appId} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 4 }}>
+                <Muted>{app.label} · {app.category}</Muted>
                 <Switch
                   value={on}
                   onValueChange={(v) =>
@@ -182,7 +161,7 @@ export default function SessionsScreen() {
             disabled={busy}
             onPress={() => void start()}
           />
-        </Card>
+        </GlassCard>
       )}
 
       <SectionTitle>History</SectionTitle>
@@ -190,15 +169,13 @@ export default function SessionsScreen() {
         <Muted>No sessions yet. Your completed sessions will appear here with XP earned.</Muted>
       ) : (
         history.map((s) => (
-          <Card key={s.id}>
+          <GlassCard key={s.id}>
             <Muted>
               {s.mode === 'beast' ? '🔒 Beast' : 'Focus'} · {formatMinutes(s.durationMinutes)} ·{' '}
               {s.completedAt ? `Completed · +${s.xpEarned} XP` : s.abandonedAt ? 'Ended early · 0 XP' : 'Running'}
             </Muted>
-            <Muted>
-              {new Date(s.startedAt).toLocaleString()} · {s.blockedApps.map((a) => a.label).join(', ')}
-            </Muted>
-          </Card>
+            <Muted>{new Date(s.startedAt).toLocaleString()} · {s.blockedApps.map((a) => a.label).join(', ')}</Muted>
+          </GlassCard>
         ))
       )}
     </Screen>

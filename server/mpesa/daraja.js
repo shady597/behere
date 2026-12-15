@@ -70,7 +70,22 @@ function sanitizeShort(value, max) {
 
 async function stkPush({ phone, amount, transactionDesc }) {
   requireEnv(['MPESA_SHORTCODE', 'MPESA_PASSKEY', 'MPESA_CALLBACK_URL']);
-  const shortCode = process.env.MPESA_SHORTCODE;
+  // Preset destination: MPESA_SHORTCODE is YOUR Paybill (or Till) number,
+  // configured once on this server. Customers only enter their phone number
+  // and approve with their PIN — BusinessShortCode/PartyB below come from
+  // server env, never from the client.
+  const shortCode = String(process.env.MPESA_SHORTCODE).trim();
+  if (!/^\d+$/.test(shortCode)) {
+    const err = new Error('MPESA_SHORTCODE must be your numeric Paybill/Till number.');
+    err.code = 'MPESA_NOT_CONFIGURED';
+    throw err;
+  }
+  // Paybill -> CustomerPayBillOnline (default). Till -> set
+  // MPESA_TRANSACTION_TYPE=CustomerBuyGoodsOnline in .env.
+  const transactionType =
+    process.env.MPESA_TRANSACTION_TYPE === 'CustomerBuyGoodsOnline'
+      ? 'CustomerBuyGoodsOnline'
+      : 'CustomerPayBillOnline';
   const timestamp = nairobiTimestamp();
   const password = Buffer.from(`${shortCode}${process.env.MPESA_PASSKEY}${timestamp}`).toString('base64');
   const token = await getAccessToken();
@@ -79,7 +94,7 @@ async function stkPush({ phone, amount, transactionDesc }) {
     BusinessShortCode: shortCode,
     Password: password,
     Timestamp: timestamp,
-    TransactionType: 'CustomerPayBillOnline',
+    TransactionType: transactionType,
     Amount: Math.round(Number(amount)),
     PartyA: phone,
     PartyB: shortCode,

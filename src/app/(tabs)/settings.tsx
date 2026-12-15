@@ -1,3 +1,4 @@
+// eslint-disable-file react/no-unescaped-entities
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { useAuth } from '../../lib/auth';
@@ -8,8 +9,7 @@ import {
   requestAuthorization,
 } from '../../lib/screenTime';
 import { normalizeKenyanPhone, pollPaymentStatus, PREMIUM_PLAN, PREMIUM_PRICE_KES, requestStkPush } from '../../lib/payments';
-import { Card, Muted, Notice, PrimaryButton, Screen, SectionTitle, Title } from '../../components/ui';
-import { theme } from '../../lib/theme';
+import { GlassCard, Muted, Notice, PrimaryButton, Screen, SectionTitle, Title } from '../../components/ui';
 
 export default function SettingsScreen() {
   const { user, mode, signOut } = useAuth();
@@ -39,8 +39,6 @@ export default function SettingsScreen() {
       setPayMessage(
         `${result.customerMessage} Check your phone and enter your M-Pesa PIN. Waiting for confirmation…`,
       );
-      // Poll the payments server a few times; entitlement is granted server-side
-      // on the Daraja callback, never by this client.
       for (let i = 0; i < 8; i++) {
         await new Promise((r) => setTimeout(r, 3000));
         const status = await pollPaymentStatus(result.checkoutRequestId);
@@ -65,15 +63,15 @@ export default function SettingsScreen() {
     <Screen>
       <Title>Settings</Title>
 
-      <Card>
+      <GlassCard>
         <SectionTitle>Account</SectionTitle>
         <Muted>{user?.displayName}</Muted>
         <Muted>{user?.email}</Muted>
-        <Muted>{mode === 'cloud' ? 'Cloud account (Supabase)' : 'Local demo account (this device only)'}</Muted>
+        <Muted>{mode === 'cloud' ? 'Cloud account (Supabase)' : 'Local demo account on this device only'}</Muted>
         <PrimaryButton variant="ghost" label="Sign out" onPress={() => void signOut()} />
-      </Card>
+      </GlassCard>
 
-      <Card>
+      <GlassCard>
         <SectionTitle>Permissions for real blocking</SectionTitle>
         {blockerStatus ? (
           <Muted>
@@ -82,7 +80,7 @@ export default function SettingsScreen() {
             Accessibility: {blockerStatus.accessibilityEnabled ? 'yes' : 'no'}
           </Muted>
         ) : (
-          <Muted>Checking…</Muted>
+          <Muted>Checking...</Muted>
         )}
         <Muted>{blockerStatus?.detail}</Muted>
         <PrimaryButton
@@ -114,15 +112,16 @@ export default function SettingsScreen() {
           blocked app opens — it reads no screen content, text, or keystrokes.
         </Muted>
         <PrimaryButton variant="ghost" label="Refresh status" onPress={() => void refreshBlockerStatus()} />
-      </Card>
+      </GlassCard>
 
-      <Card>
+      <GlassCard>
         <SectionTitle>
           {PREMIUM_PLAN} — KES {PREMIUM_PRICE_KES}/month
         </SectionTitle>
         <Muted>
-          Pay with M-Pesa STK Push (Safaricom Daraja). Enter the Safaricom number to charge, approve with your
-          PIN on the phone, and Premium activates server-side on Safaricom’s callback. BeHere never sees your PIN.
+          Pay KES {PREMIUM_PRICE_KES} by M-Pesa STK Push to BeHere&apos;s preset Paybill — you only enter your
+          Safaricom number here, approve with your PIN on your phone, and Premium activates automatically.
+          You never type any BeHere payment details. BeHere never sees your PIN.
         </Muted>
         <TextInput
           style={styles.input}
@@ -142,20 +141,20 @@ export default function SettingsScreen() {
           Requires the payments server in behere/server/mpesa deployed with Daraja credentials and a public
           callback URL. Until then this button explains exactly what is missing instead of pretending to charge.
         </Muted>
-      </Card>
+      </GlassCard>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   input: {
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: theme.colors.ink,
-    backgroundColor: '#fff',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(207,232,249,0.6)',
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    fontSize: 16,
+    color: '#0C1B2A',
+    backgroundColor: 'rgba(255,255,255,0.9)',
   },
 });

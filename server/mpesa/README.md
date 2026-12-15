@@ -41,8 +41,9 @@ in `behere/.env.local`, rebuild/restart Expo so the env is picked up.
 - Buy/assign a real Till or Paybill shortcode, complete Daraja **go-live**
   for the app (business verification by Safaricom), and switch credentials +
   `MPESA_ENV=production`.
-- Pin the charged amount server-side to your plan price (see the note in
-  `handleStkPush`) instead of accepting the client's amount.
+- Amount is already pinned server-side (`PREMIUM_PRICE_KES`); the destination
+  Paybill is preset via `MPESA_SHORTCODE` — customers only enter their phone
+  number. See `DARAJA-SETUP.md` §3A.
 - Restrict `ALLOWED_ORIGIN` to your app/known origins, put the server behind
   HTTPS, and replace the JSON-file store (`store.js`) with Postgres if you
   run more than one instance.

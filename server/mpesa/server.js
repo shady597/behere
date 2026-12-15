@@ -118,11 +118,14 @@ async function handleStkPush(req, res) {
   if (!phone) {
     return sendJson(res, 400, { error: 'Enter a valid Safaricom number, e.g. 0712 345 678.' });
   }
-  // Production note: derive the amount from a server-side plan instead of
-  // trusting the client. Kept flexible here for dev; pin it before launch:
-  const amount = Number(body.amount || DEFAULT_PLAN_AMOUNT_KES);
+  // Preset pricing: the server always charges exactly the plan price
+  // (PREMIUM_PRICE_KES, default KES 100) to the preset Paybill configured in
+  // MPESA_SHORTCODE. Any client-supplied amount is ignored — the app only
+  // sends the customer's phone number; customers never enter paybill or
+  // account details anywhere.
+  const amount = DEFAULT_PLAN_AMOUNT_KES;
   if (!Number.isInteger(amount) || amount < 1 || amount > 150000) {
-    return sendJson(res, 400, { error: 'Invalid amount.' });
+    return sendJson(res, 500, { error: 'Server plan amount is not configured correctly.' });
   }
   const userId = String(body.accountReference || '');
   const result = await daraja.stkPush({

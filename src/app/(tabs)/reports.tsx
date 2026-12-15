@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useApp } from '../../lib/appState';
 import { dayKey, formatMinutes } from '../../lib/storage';
-import { Card, Chip, Muted, Notice, PrimaryButton, Screen, SectionTitle, Stat, Title } from '../../components/ui';
-import { theme } from '../../lib/theme';
+import { GlassCard, Chip, Muted, Notice, PrimaryButton, Screen, SectionTitle, Stat, Title } from '../../components/ui';
 
 export default function ReportsScreen() {
   const { usage, refreshUsage } = useApp();
@@ -62,7 +61,7 @@ export default function ReportsScreen() {
       <Title>Screen Time</Title>
       <Muted>Where your minutes and opens went. Use this to pick what to block next.</Muted>
 
-      <View style={{ flexDirection: 'row', gap: 8 }}>
+      <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
         {[7, 30].map((d) => (
           <Chip key={d} label={`Last ${d} days`} selected={days === d} onPress={() => setDays(d)} />
         ))}
@@ -71,19 +70,19 @@ export default function ReportsScreen() {
 
       <Notice tone={usage?.source === 'demo' ? 'warn' : 'info'}>{sourceNote}</Notice>
 
-      <Card>
+      <GlassCard>
         <View style={{ flexDirection: 'row' }}>
           <Stat value={formatMinutes(totals.totalMinutes)} label={`Total (${days}d)`} />
           <Stat value={formatMinutes(days > 0 ? totals.totalMinutes / days : 0)} label="Per day avg" />
           <Stat value={String(totals.totalOpens)} label="App opens" />
         </View>
-      </Card>
+      </GlassCard>
 
       <SectionTitle>By day</SectionTitle>
       {totals.dayList.length === 0 ? (
         <Muted>No usage recorded yet. Grant usage access in Settings, use the phone for a while, then refresh.</Muted>
       ) : (
-        <Card>
+        <GlassCard>
           {totals.dayList.map(([date, minutes]) => (
             <View key={date} style={{ gap: 4 }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -94,18 +93,12 @@ export default function ReportsScreen() {
                 </Muted>
                 <Muted>{formatMinutes(minutes)}</Muted>
               </View>
-              <View style={{ height: 8, borderRadius: 999, backgroundColor: theme.colors.border, overflow: 'hidden' }}>
-                <View
-                  style={{
-                    height: '100%',
-                    width: `${totals.maxDayMinutes > 0 ? Math.round((minutes / totals.maxDayMinutes) * 100) : 0}%`,
-                    backgroundColor: theme.colors.primary,
-                  }}
-                />
+              <View style={{ height: 8, borderRadius: 999, backgroundColor: 'rgba(207,232,249,0.4)', overflow: 'hidden' }}>
+                <View style={{ height: '100%', width: `${totals.maxDayMinutes > 0 ? Math.round((minutes / totals.maxDayMinutes) * 100) : 0}%`, backgroundColor: '#0EA5E9' }} />
               </View>
             </View>
           ))}
-        </Card>
+        </GlassCard>
       )}
 
       <SectionTitle>By app</SectionTitle>
@@ -113,22 +106,14 @@ export default function ReportsScreen() {
         <Muted>No per-app usage yet.</Muted>
       ) : (
         totals.apps.map((app) => (
-          <Card key={app.appId}>
+          <GlassCard key={app.appId}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Muted>
-                {app.label} — {formatMinutes(app.minutes)} · {app.opens} opens
-              </Muted>
+              <Muted>{app.label} — {formatMinutes(app.minutes)} · {app.opens} opens</Muted>
             </View>
-            <View style={{ height: 8, borderRadius: 999, backgroundColor: theme.colors.border, overflow: 'hidden' }}>
-              <View
-                style={{
-                  height: '100%',
-                  width: `${totals.maxAppMinutes > 0 ? Math.round((app.minutes / totals.maxAppMinutes) * 100) : 0}%`,
-                  backgroundColor: theme.colors.beast,
-                }}
-              />
+            <View style={{ height: 8, borderRadius: 999, backgroundColor: 'rgba(207,232,249,0.4)', overflow: 'hidden' }}>
+              <View style={{ height: '100%', width: `${totals.maxAppMinutes > 0 ? Math.round((app.minutes / totals.maxAppMinutes) * 100) : 0}%`, backgroundColor: '#B3261E' }} />
             </View>
-          </Card>
+          </GlassCard>
         ))
       )}
 

@@ -1,6 +1,10 @@
 // M-Pesa (Safaricom Daraja) STK Push client.
 // The app NEVER talks to Daraja directly — consumer key/secret + passkey live
-// only on the server in /server/mpesa. This client calls that server.
+// only on the server in /server/mpesa. This client calls that server, sending
+// only the customer's phone number. The destination Paybill and the KES 100
+// amount are preset server-side (MPESA_SHORTCODE + PREMIUM_PRICE_KES), so
+// customers never type any BeHere payment details. (Cards are NOT charged via
+// Daraja — that needs a separate card gateway; see server/mpesa/DARAJA-SETUP.md.)
 export const PREMIUM_PRICE_KES = 100;
 export const PREMIUM_PLAN = 'BeHere Premium (monthly)';
 

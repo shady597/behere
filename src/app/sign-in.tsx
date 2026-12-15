@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Redirect } from 'expo-router';
 import { StyleSheet, TextInput } from 'react-native';
 import { useAuth } from '../lib/auth';
-import { Card, Muted, Notice, PrimaryButton, Screen, Title } from '../components/ui';
+import { GlassCard, Muted, Notice, PrimaryButton, Screen, Title } from '../components/ui';
 import { theme } from '../lib/theme';
 
 export default function SignInScreen() {
@@ -38,7 +38,7 @@ export default function SignInScreen() {
     <Screen>
       <Title>BeHere</Title>
       <Muted>
-       Cut your screen time with timed focus sessions, Beast Mode, and rewards for staying present — not scrolling.
+        Cut your screen time with timed focus sessions, Beast Mode, and rewards for staying present — not scrolling.
       </Muted>
 
       {mode === 'local-demo' ? (
@@ -51,58 +51,19 @@ export default function SignInScreen() {
         <Notice tone="info">Cloud mode: accounts, sessions and usage sync to your Supabase project.</Notice>
       )}
 
-      <Card>
+      <GlassCard strong>
         {isSignUp ? (
-          <TextInput
-            style={styles.input}
-            placeholder="Your name"
-            value={displayName}
-            onChangeText={setDisplayName}
-            autoComplete="name"
-          />
+          <TextInput style={styles.input} placeholder="Your name" value={displayName} onChangeText={setDisplayName} autoComplete="name" />
         ) : null}
-        <TextInput
-          style={styles.input}
-          placeholder="Email"
-          value={email}
-          onChangeText={setEmail}
-          autoCapitalize="none"
-          autoComplete="email"
-          keyboardType="email-address"
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Password (6+ characters)"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          autoComplete={isSignUp ? 'password' : 'current-password'}
-        />
+        <TextInput style={styles.input} placeholder="Email" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" />
+        <TextInput style={styles.input} placeholder="Password (6+ characters)" value={password} onChangeText={setPassword} secureTextEntry autoComplete={isSignUp ? 'password' : 'current-password'} />
         {isSignUp ? (
-          <TextInput
-            style={styles.input}
-            placeholder="Safaricom number for M-Pesa (optional), e.g. 0712 345 678"
-            value={phone}
-            onChangeText={setPhone}
-            keyboardType="phone-pad"
-            autoComplete="tel"
-          />
+          <TextInput style={styles.input} placeholder="Safaricom number for M-Pesa (optional), e.g. 0712 345 678" value={phone} onChangeText={setPhone} keyboardType="phone-pad" autoComplete="tel" />
         ) : null}
         {error ? <Muted>{error}</Muted> : null}
-        <PrimaryButton
-          label={busy ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'}
-          disabled={busy}
-          onPress={() => void submit()}
-        />
-        <PrimaryButton
-          variant="ghost"
-          label={isSignUp ? 'Already have an account? Sign in' : 'New here? Create an account'}
-          onPress={() => {
-            setIsSignUp((v) => !v);
-            setError(null);
-          }}
-        />
-      </Card>
+        <PrimaryButton label={busy ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'} disabled={busy} onPress={() => void submit()} />
+        <PrimaryButton variant="ghost" label={isSignUp ? 'Already have an account? Sign in' : 'New here? Create an account'} onPress={() => { setIsSignUp((v) => !v); setError(null); }} />
+      </GlassCard>
 
       <Muted>
         BeHere is an independent re-creation inspired by screen-time apps like BePresent. It is not affiliated
@@ -114,13 +75,13 @@ export default function SignInScreen() {
 
 const styles = StyleSheet.create({
   input: {
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: theme.colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 15,
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    fontSize: 16,
     color: theme.colors.ink,
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.glassStrong,
   },
 });

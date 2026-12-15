@@ -128,6 +128,52 @@ seems stale):
 EXPO_PUBLIC_PAYMENTS_API_URL=https://<your-public-host>
 ```
 
+## 3A. Preset Paybill — customers never type your details
+
+Yes: this is the intended setup, and the server is already built for it.
+
+- **Your Paybill number is preset once** in the server's `.env` as
+  `MPESA_SHORTCODE` (with its Daraja passkey). It is never sent by the app,
+  never shown as an input, and should never be committed to git.
+- **The customer only enters their phone number.** The app calls
+  `POST /api/mpesa/stk-push {phone}`; the server sends Daraja an STK Push
+  with `BusinessShortCode`/`PartyB` = your preset Paybill, the amount pinned
+  server-side to `PREMIUM_PRICE_KES` (KES 100 — any amount the client sends
+  is ignored), and Daraja prompts the customer's phone for their M-Pesa PIN.
+- **Settlement:** successful payments credit the M-Pesa business associated
+  with that Paybill/Till shortcode. If your Paybill is bank-linked, funds
+  settle to the linked bank account per Safaricom/your bank's terms; a Till
+  settles to your M-Pesa business wallet, which you withdraw to bank.
+  Reconcile with the M-Pesa receipt numbers stored per payment
+  (`payments.mpesa_receipt` + the server store) — the app's opaque
+  `AccountReference` is only for display, entitlement mapping uses the
+  server-side `CheckoutRequestID → user` record.
+- **Paybill vs Till:** Paybill uses `CustomerPayBillOnline` (default here);
+  a Till number uses `CustomerBuyGoodsOnline` — set
+  `MPESA_TRANSACTION_TYPE=CustomerBuyGoodsOnline` in `.env` for a Till.
+
+⚠️ **Bank paybill caveat:** only a shortcode with Daraja go-live credentials
+(consumer key/secret + passkey issued FOR that shortcode) can receive API
+STK Pushes. If your bank gave you a collection Paybill number for manual
+M-Pesa-menu payments, ask the bank (or Safaricom) to enable it for
+"Lipa Na M-Pesa Online / Daraja" and issue its passkey — simply pasting a
+bank paybill number into `MPESA_SHORTCODE` with sandbox credentials will be
+rejected by Daraja. Manual menu payments to a paybill also can't activate
+Premium automatically (no instant callback), which is why the API route
+above is the one to use.
+
+### Cards (Visa/Mastercard) — not Daraja
+
+Daraja STK Push charges **M-Pesa wallets only**. Card payments need a
+separate gateway account — in Kenya typically **Pesapal**, **Flutterwave**,
+or **DPO** — which provides a hosted checkout page/iframe. That is also the
+only compliant pattern: customers type card details on the gateway's page,
+never in our app or server (collecting raw card numbers would put you under
+PCI-DSS obligations). Adding cards later = a second button in Settings that
+opens the gateway checkout and activates Premium from the gateway's webhook,
+mirroring the M-Pesa callback. Say the word with a Pesapal/Flutterwave
+account and that integration can be added the same way.
+
 ## 4. Test in sandbox
 
 1. Start the server (§3) and the app (`npx expo start`, dev build or Expo Go
