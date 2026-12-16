@@ -36,7 +36,16 @@
       "expo-sqlite"
     ],
     "extra": {
-      "note": "behere: iOS Family Controls entitlement must be approved by Apple for your App ID before Screen Time authorization works in a signed build. Android blocking (Accessibility Service + UsageStats) lives in modules/bepresent-blocker."
-    }
+      "note": "behere: iOS Family Controls entitlement must be approved by Apple for your App ID before Screen Time authorization works in a signed build. Android blocking (Accessibility Service + UsageStats) lives in modules/bepresent-blocker.",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7dd07575-42ae-40f5-a5a1-ccdb6e63b2ab"
+      }
+    },
+    "owner": "shady4pf"
   }
 }

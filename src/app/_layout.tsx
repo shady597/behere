@@ -3,15 +3,16 @@ import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 import { AuthProvider, useAuth } from '../lib/auth';
 import { AppProvider } from '../lib/appState';
-import { theme } from '../lib/theme';
+import { ThemeProvider, useTheme } from '../lib/themeContext';
 
 function RootNavigator() {
   const { user, ready } = useAuth();
+  const { colors } = useTheme();
 
   if (!ready) {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.bg }}>
-        <ActivityIndicator size="large" color={theme.colors.primary} />
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg }}>
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -31,10 +32,12 @@ function RootNavigator() {
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <AppProvider>
-        <RootNavigator />
-      </AppProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <AppProvider>
+          <RootNavigator />
+        </AppProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

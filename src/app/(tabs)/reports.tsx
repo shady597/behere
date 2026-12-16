@@ -3,9 +3,11 @@ import { View } from 'react-native';
 import { useApp } from '../../lib/appState';
 import { dayKey, formatMinutes } from '../../lib/storage';
 import { GlassCard, Chip, Muted, Notice, PrimaryButton, Screen, SectionTitle, Stat, Title } from '../../components/ui';
+import { useTheme } from '../../lib/themeContext';
 
 export default function ReportsScreen() {
   const { usage, refreshUsage } = useApp();
+  const { colors } = useTheme();
   const [days, setDays] = useState(7);
   const [busy, setBusy] = useState(false);
 
@@ -93,8 +95,8 @@ export default function ReportsScreen() {
                 </Muted>
                 <Muted>{formatMinutes(minutes)}</Muted>
               </View>
-              <View style={{ height: 8, borderRadius: 999, backgroundColor: 'rgba(207,232,249,0.4)', overflow: 'hidden' }}>
-                <View style={{ height: '100%', width: `${totals.maxDayMinutes > 0 ? Math.round((minutes / totals.maxDayMinutes) * 100) : 0}%`, backgroundColor: '#0EA5E9' }} />
+              <View style={{ height: 8, borderRadius: 999, backgroundColor: colors.border, overflow: 'hidden' }}>
+                <View style={{ height: '100%', width: `${totals.maxDayMinutes > 0 ? Math.round((minutes / totals.maxDayMinutes) * 100) : 0}%`, backgroundColor: colors.primary }} />
               </View>
             </View>
           ))}
@@ -110,8 +112,8 @@ export default function ReportsScreen() {
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Muted>{app.label} — {formatMinutes(app.minutes)} · {app.opens} opens</Muted>
             </View>
-            <View style={{ height: 8, borderRadius: 999, backgroundColor: 'rgba(207,232,249,0.4)', overflow: 'hidden' }}>
-              <View style={{ height: '100%', width: `${totals.maxAppMinutes > 0 ? Math.round((app.minutes / totals.maxAppMinutes) * 100) : 0}%`, backgroundColor: '#B3261E' }} />
+            <View style={{ height: 8, borderRadius: 999, backgroundColor: colors.border, overflow: 'hidden' }}>
+              <View style={{ height: '100%', width: `${totals.maxAppMinutes > 0 ? Math.round((app.minutes / totals.maxAppMinutes) * 100) : 0}%`, backgroundColor: colors.beast }} />
             </View>
           </GlassCard>
         ))

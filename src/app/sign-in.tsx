@@ -3,10 +3,11 @@ import { Redirect } from 'expo-router';
 import { StyleSheet, TextInput } from 'react-native';
 import { useAuth } from '../lib/auth';
 import { GlassCard, Muted, Notice, PrimaryButton, Screen, Title } from '../components/ui';
-import { theme } from '../lib/theme';
+import { useTheme } from '../lib/themeContext';
 
 export default function SignInScreen() {
   const { user, mode, signIn, signUp } = useAuth();
+  const { colors } = useTheme();
   const [isSignUp, setIsSignUp] = useState(true);
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
@@ -53,12 +54,12 @@ export default function SignInScreen() {
 
       <GlassCard strong>
         {isSignUp ? (
-          <TextInput style={styles.input} placeholder="Your name" value={displayName} onChangeText={setDisplayName} autoComplete="name" />
+          <TextInput style={styles.input(colors)} placeholder="Your name" value={displayName} onChangeText={setDisplayName} autoComplete="name" />
         ) : null}
-        <TextInput style={styles.input} placeholder="Email" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" />
-        <TextInput style={styles.input} placeholder="Password (6+ characters)" value={password} onChangeText={setPassword} secureTextEntry autoComplete={isSignUp ? 'password' : 'current-password'} />
+        <TextInput style={styles.input(colors)} placeholder="Email" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" />
+        <TextInput style={styles.input(colors)} placeholder="Password (6+ characters)" value={password} onChangeText={setPassword} secureTextEntry autoComplete={isSignUp ? 'password' : 'current-password'} />
         {isSignUp ? (
-          <TextInput style={styles.input} placeholder="Safaricom number for M-Pesa (optional), e.g. 0712 345 678" value={phone} onChangeText={setPhone} keyboardType="phone-pad" autoComplete="tel" />
+          <TextInput style={styles.input(colors)} placeholder="Safaricom number for M-Pesa (optional), e.g. 0712 345 678" value={phone} onChangeText={setPhone} keyboardType="phone-pad" autoComplete="tel" />
         ) : null}
         {error ? <Muted>{error}</Muted> : null}
         <PrimaryButton label={busy ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'} disabled={busy} onPress={() => void submit()} />
@@ -73,15 +74,15 @@ export default function SignInScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  input: {
+const styles = {
+  input: (colors: import('../lib/theme').ThemeColors) => ({
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: theme.colors.border,
+    borderColor: colors.border,
     borderRadius: 14,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: theme.colors.ink,
-    backgroundColor: theme.colors.glassStrong,
-  },
-});
+    color: colors.ink,
+    backgroundColor: colors.glassStrong,
+  }),
+};

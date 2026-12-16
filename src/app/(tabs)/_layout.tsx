@@ -1,13 +1,15 @@
 import { Tabs } from 'expo-router';
-import { theme } from '../../lib/theme';
+import { useTheme } from '../../lib/themeContext';
 
 export default function TabsLayout() {
+  const { colors } = useTheme();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.colors.primary,
-        tabBarInactiveTintColor: theme.colors.muted,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.muted,
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Home' }} />

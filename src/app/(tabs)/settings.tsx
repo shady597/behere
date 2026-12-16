@@ -1,4 +1,3 @@
-// eslint-disable-file react/no-unescaped-entities
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { useAuth } from '../../lib/auth';
@@ -10,10 +9,12 @@ import {
 } from '../../lib/screenTime';
 import { normalizeKenyanPhone, pollPaymentStatus, PREMIUM_PLAN, PREMIUM_PRICE_KES, requestStkPush } from '../../lib/payments';
 import { GlassCard, Muted, Notice, PrimaryButton, Screen, SectionTitle, Title } from '../../components/ui';
+import { useTheme } from '../../lib/themeContext';
 
 export default function SettingsScreen() {
   const { user, mode, signOut } = useAuth();
   const { blockerStatus, refreshBlockerStatus } = useApp();
+  const { colors } = useTheme();
   const [phone, setPhone] = useState(user?.phone ?? '');
   const [payMessage, setPayMessage] = useState<string | null>(null);
   const [payBusy, setPayBusy] = useState(false);
@@ -124,7 +125,7 @@ export default function SettingsScreen() {
           You never type any BeHere payment details. BeHere never sees your PIN.
         </Muted>
         <TextInput
-          style={styles.input}
+          style={styles.input(colors)}
           placeholder="Safaricom number, e.g. 0712 345 678"
           value={phone}
           onChangeText={setPhone}
@@ -146,15 +147,15 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  input: {
+const styles = {
+  input: (colors: import('../../lib/theme').ThemeColors) => ({
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(207,232,249,0.6)',
+    borderColor: colors.border,
     borderRadius: 14,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: '#0C1B2A',
-    backgroundColor: 'rgba(255,255,255,0.9)',
-  },
-});
+    color: colors.ink,
+    backgroundColor: colors.cardStrong,
+  }),
+};

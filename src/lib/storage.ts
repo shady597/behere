@@ -6,6 +6,7 @@ const KEYS = {
   user: 'behere.user.v1',
   sessions: 'behere.sessions.v1',
   usageCache: 'behere.usageCache.v1',
+  themeMode: 'behere.themeMode.v1',
 } as const;
 
 async function readJson<T>(key: string): Promise<T | null> {
@@ -46,6 +47,12 @@ export const storage = {
   },
   async saveUsageCache(rows: AppUsage[]): Promise<void> {
     await writeJson(KEYS.usageCache, rows);
+  },
+  async getThemeMode(): Promise<'light' | 'dark' | null> {
+    return readJson(KEYS.themeMode);
+  },
+  async saveThemeMode(mode: 'light' | 'dark'): Promise<void> {
+    await writeJson(KEYS.themeMode, mode);
   },
 };
 

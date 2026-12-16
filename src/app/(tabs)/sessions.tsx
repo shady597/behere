@@ -6,11 +6,13 @@ import { useNowMs } from '../../lib/useNow';
 import { presentAppPicker } from '../../lib/screenTime';
 import { DISTRACTOR_APPS, type SessionMode } from '../../lib/types';
 import { GlassCard, Chip, Muted, Notice, PrimaryButton, Screen, SectionTitle, Title } from '../../components/ui';
+import { useTheme } from '../../lib/themeContext';
 
 const DURATIONS = [15, 25, 45, 60, 90];
 
 export default function SessionsScreen() {
   const { activeSession, sessions, startSession, endActiveSession, blockerStatus } = useApp();
+  const { colors } = useTheme();
   const [mode, setMode] = useState<SessionMode>('focus');
   const [duration, setDuration] = useState(25);
   const [selected, setSelected] = useState<string[]>([DISTRACTOR_APPS[0].appId, DISTRACTOR_APPS[1].appId]);
@@ -89,8 +91,8 @@ export default function SessionsScreen() {
           <View style={{ alignItems: 'center', paddingVertical: 8 }}>
             <Muted>{formatDuration(remainingMs)} remaining of {activeSession.durationMinutes}m</Muted>
           </View>
-          <View style={{ height: 10, borderRadius: 999, backgroundColor: 'rgba(207,232,249,0.4)', overflow: 'hidden' }}>
-            <View style={{ width: `${Math.round(progress * 100)}%`, height: '100%', backgroundColor: activeSession.mode === 'beast' ? '#B3261E' : '#0EA5E9' }} />
+          <View style={{ height: 10, borderRadius: 999, backgroundColor: colors.border, overflow: 'hidden' }}>
+            <View style={{ width: `${Math.round(progress * 100)}%`, height: '100%', backgroundColor: activeSession.mode === 'beast' ? colors.beast : colors.primary }} />
           </View>
           <Muted>Blocked: {activeSession.blockedApps.map((a) => a.label).join(', ')}</Muted>
           {activeSession.mode === 'beast' ? (
